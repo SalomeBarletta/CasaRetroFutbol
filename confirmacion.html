@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+
+    <title>Compra Exitosa</title>
+
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+
+  <body>
+    <body>
+      <div class="confirmacion-container">
+        <div class="confirmacion-card">
+          <div class="check-icon">✓</div>
+
+          <h1>Pedido Confirmado</h1>
+
+          <p class="mensaje">Gracias por comprar en Casa Retro Futbol</p>
+
+          <div class="detalle-pedido">
+            <p id="producto-confirmado"></p>
+
+            <p id="talla-confirmada"></p>
+
+            <p id="direccion-confirmada"></p>
+
+            <p id="telefono-confirmado"></p>
+
+            <p id="metodo-confirmado"></p>
+          </div>
+
+          <a href="index.html">
+            <button class="btn-confirmar">Volver al inicio</button>
+          </a>
+        </div>
+      </div>
+
+      <script>
+        localStorage.removeItem("carrito");
+
+        const pedido = JSON.parse(localStorage.getItem("pedidoActual"));
+
+        if (pedido) {
+          document.getElementById("producto-confirmado").innerText =
+            "Producto: " + pedido.producto;
+
+          document.getElementById("talla-confirmada").innerText = pedido.talla;
+
+          document.getElementById("direccion-confirmada").innerText =
+            "Dirección: " + pedido.direccion;
+
+          document.getElementById("telefono-confirmado").innerText =
+            "Teléfono: " + pedido.telefono;
+
+          document.getElementById("metodo-confirmado").innerText =
+            "Método de pago: " + pedido.metodo;
+        }
+      </script>
+    </body>
+  </body>
+</html>

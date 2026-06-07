@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+
+    <title>Login</title>
+
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+
+  <body>
+    <div class="auth-container">
+      <div class="auth-card">
+        <img src="img/Logo/logo.jpg" class="auth-logo" alt="Logo" />
+
+        <h1>Iniciar Sesión</h1>
+
+        <input type="email" id="correo" placeholder="Correo electrónico" />
+
+        <input type="password" id="password" placeholder="Contraseña" />
+
+        <button class="btn-auth" onclick="login()">Ingresar</button>
+
+        <p>
+          ¿No tienes cuenta?
+
+          <a href="registro.html"> Crear cuenta </a>
+        </p>
+      </div>
+    </div>
+    <script>
+      function login() {
+        const correo = document.getElementById("correo").value;
+
+        const password = document.getElementById("password").value;
+
+        const usuario = JSON.parse(localStorage.getItem("usuario"));
+
+        if (
+          usuario &&
+          usuario.correo === correo &&
+          usuario.password === password
+        ) {
+          localStorage.setItem("sesionActiva", "true");
+
+          window.location.href = "index.html";
+        } else {
+          alert("Correo o contraseña incorrectos");
+        }
+      }
+    </script>
+  </body>
+</html>

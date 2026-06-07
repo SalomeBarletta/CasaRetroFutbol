@@ -1,0 +1,96 @@
+.detalle-producto {
+  padding: 40px;
+}
+
+.detalle-container {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 60px;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.galeria {
+  width: 500px;
+}
+
+.imagen-principal {
+  width: 500px;
+  height: 600px;
+  object-fit: contain;
+}
+
+.info-detalle {
+  flex: 0 0 450px;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.info-detalle h1 {
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+.info-detalle h2 {
+  color: #eb7373;
+  margin-bottom: 20px;
+}
+
+.btn-comprar {
+  background: #eb7373;
+  color: rgb(248, 233, 233);
+  border: none;
+  padding: 15px;
+  border-radius: 8px;
+  margin-top: 15px;
+  margin-bottom: 20px;
+}
+
+.miniaturas {
+  display: grid;
+  grid-template-columns: repeat(6, 80px);
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.miniaturas img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* TALLAS */
+
+.talla-btn {
+  width: 60px !important;
+
+  height: 35px !important;
+
+  border: none !important;
+
+  border-radius: 20px !important;
+
+  background: #e8e8e8 !important;
+
+  color: #333 !important;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+.talla-btn:hover {
+  background: #d9d9d9 !important;
+}
+
+.talla-btn.active {
+  background: #4a4a4a !important;
+
+  color: white !important;
+}

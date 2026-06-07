@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+
+    <title>Registro</title>
+
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+
+  <body>
+    <div class="auth-container">
+      <div class="auth-card">
+        <img src="img/Logo/logo.jpg" class="auth-logo" alt="Logo" />
+
+        <h1>Crear Cuenta</h1>
+
+        <input type="text" id="nombre" placeholder="Nombre completo" />
+
+        <input type="email" id="correo" placeholder="Correo electrónico" />
+
+        <input type="text" id="telefono" placeholder="Teléfono" />
+
+        <input type="password" id="password" placeholder="Contraseña" />
+
+        <button class="btn-auth" onclick="registrar()">Registrarse</button>
+
+        <p>
+          ¿Ya tienes cuenta?
+
+          <a href="login.html"> Iniciar sesión </a>
+        </p>
+      </div>
+    </div>
+    <script>
+      function registrar() {
+        const usuario = {
+          nombre: document.getElementById("nombre").value,
+
+          correo: document.getElementById("correo").value,
+
+          telefono: document.getElementById("telefono").value,
+
+          password: document.getElementById("password").value,
+        };
+
+        localStorage.setItem("usuario", JSON.stringify(usuario));
+
+        alert("Cuenta creada");
+
+        window.location.href = "login.html";
+      }
+    </script>
+  </body>
+</html>
